@@ -43,8 +43,8 @@ namespace Palcu_Paul_Lab2.Pages.Books
 
             if (!String.IsNullOrEmpty(searchString))
             {
-                BookD.Books = BookD.Books.Where(s => s.Author.FullName.Contains(searchString)
-                                               || s.Title.Contains(searchString));
+                BookD.Books = BookD.Books.Where(s => (s.Title != null && s.Title.Contains(searchString))
+                                               || (s.Author != null && s.Author.FullName.Contains(searchString)));
             }
             if (id != null)
             {
