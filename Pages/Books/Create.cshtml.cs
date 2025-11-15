@@ -7,9 +7,11 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Palcu_Paul_Lab2.Data;
 using Palcu_Paul_Lab2.Models;
+using Microsoft.AspNetCore.Authorization;
 
 namespace Palcu_Paul_Lab2.Pages.Books
 {
+    [Authorize(Roles = "Admin")]
     public class CreateModel : BookCategoriesPageModel
     {
         private readonly Palcu_Paul_Lab2.Data.Palcu_Paul_Lab2Context _context;
